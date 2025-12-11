@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BetCheck - Betting Analysis Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎲 BetCheck</h1>
+            <p class="subtitle">Smart Betting Analysis</p>
+        </header>
+
+        <div class="main-content">
+            <div class="bet-input-section">
+                <h2>Analyze Your Bet</h2>
+                <form id="betForm">
+                    <div class="form-group">
+                        <label for="description">Bet Description</label>
+                        <input type="text" id="description" placeholder="e.g., Lakers vs Warriors">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="stake">Stake Amount ($)</label>
+                            <input type="number" id="stake" step="0.01" min="0.01" required placeholder="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="odds">Decimal Odds</label>
+                            <input type="number" id="odds" step="0.01" min="1.01" required placeholder="2.50">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="probability">Win Probability (%)</label>
+                        <input type="number" id="probability" step="0.1" min="0.1" max="100" required placeholder="45">
+                        <small>Your estimated probability of winning this bet</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Analyze Bet</button>
+                </form>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2>Analysis Results</h2>
+                <div class="result-card" id="resultCard">
+                    <div class="recommendation" id="recommendation"></div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Expected Value</span>
+                            <span class="stat-value" id="expectedValue"></span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">ROI</span>
+                            <span class="stat-value" id="roi"></span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Potential Profit</span>
+                            <span class="stat-value" id="potentialProfit"></span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Potential Return</span>
+                            <span class="stat-value" id="potentialReturn"></span>
+                        </div>
+                    </div>
+                    <div class="analysis-text" id="analysisText"></div>
+                </div>
+            </div>
+
+            <div class="history-section">
+                <div class="history-header">
+                    <h2>Bet History</h2>
+                    <button class="btn btn-secondary" id="clearHistoryBtn">Clear History</button>
+                </div>
+                <div id="historyList" class="history-list">
+                    <p class="empty-state">No bets analyzed yet. Start by analyzing your first bet above!</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>BetCheck helps you make informed betting decisions based on expected value analysis.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

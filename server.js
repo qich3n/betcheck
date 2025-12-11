@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
+const crypto = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -76,7 +77,7 @@ app.post('/api/analyze', (req, res) => {
     }
     
     const betData = {
-      id: Date.now(),
+      id: crypto.randomUUID(),
       stake: parseFloat(stake),
       odds: parseFloat(odds),
       probability: parseFloat(probability),
